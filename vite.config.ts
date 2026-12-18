@@ -17,6 +17,11 @@ function publishInterfaceCustomGuide() {
     configureServer(server: { middlewares: { use: (handler: (request: any, response: any, next: () => void) => void) => void } }) {
       server.middlewares.use((request, response, next) => {
         const pathname = request.url?.split("?", 1)[0];
+        if (pathname === "/install-guide" || pathname === "/install-guide/") {
+          request.url = "/install-guide/index.html";
+          next();
+          return;
+        }
         if (pathname !== "/interface-custom-guide" && pathname !== "/interface-custom-guide/") {
           next();
           return;

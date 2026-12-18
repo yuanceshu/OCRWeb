@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/install-guide",
+      "destination": "/install-guide/index.html"
+    },
+    {
+      "source": "/install-guide/",
+      "destination": "/install-guide/index.html"
+    },
+    {
       "source": "/interface-custom-guide",
       "destination": "/interface-custom-guide/index.html"
     },

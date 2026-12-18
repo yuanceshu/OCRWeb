@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>办公智能体 · 新手安装指引</title>
+<style>
+  :root {
+    --blue: #1a6dff;
+    --blue-600: #0b57e3;
+    --blue-50: #eef4ff;
+    --blue-100: #dbe7ff;
+    --ink: #1b2232;
+    --ink-2: #3a4458;
+    --muted: #6b7486;
+    --line: #e5e9f1;
+    --bg: #f6f8fc;
+    --card: #ffffff;
+    --warn-bg: #fff8eb;
+    --warn-line: #ffd99a;
+    --warn-ink: #8a5300;
+    --radius: 16px;
+    --shadow: 0 1px 2px rgba(20, 35, 70, .04), 0 8px 24px rgba(20, 35, 70, .06);
+    --ease: cubic-bezier(.2, .8, .2, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue); }
+  h1, h2, h3 { line-height: 1.35; margin: 0; }
+  p { margin: 0; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- 精简页头 ---------- */
+  .header {
+    padding: 48px 0 36px;
+    background:
+      radial-gradient(640px 260px at 90% 0%, rgba(26, 109, 255, .10), transparent 65%),
+      #ffffff;
+    border-bottom: 1px solid var(--line);
+  }
+  .title-row { display: flex; align-items: center; gap: 14px; }
+  .brand-logo {
+    width: 40px; height: 40px; border-radius: 12px; flex: none;
+    background: linear-gradient(135deg, #3b86ff, #1a5cff);
+    display: grid; place-items: center; color: #fff;
+    box-shadow: 0 6px 14px rgba(26, 109, 255, .24);
+  }
+  .header h1 { font-size: clamp(24px, 3.6vw, 32px); font-weight: 700; letter-spacing: -.01em; }
+  .header .intro {
+    margin-top: 16px; color: var(--ink-2); font-size: 15.5px; line-height: 1.8; max-width: 780px;
+  }
+  .header .intro b { color: var(--ink); font-weight: 600; }
+  .meta-tags {
+    margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .meta-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--ink-2);
+    background: var(--bg); border: 1px solid var(--line);
+    padding: 4px 12px; border-radius: 999px;
+  }
+  .meta-tag svg { color: var(--blue); flex: none; }
+
+  /* ---------- 通用 ---------- */
+  section.block { padding: 48px 0; }
+  .sec-head { margin-bottom: 28px; }
+  .sec-kicker { font-size: 13px; font-weight: 600; color: var(--blue); letter-spacing: .06em; }
+  .sec-head h2 { font-size: clamp(22px, 3vw, 26px); margin-top: 4px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font: inherit; font-size: 15px; font-weight: 600;
+    padding: 11px 20px; border-radius: 11px; border: 1px solid transparent;
+    cursor: pointer; text-decoration: none;
+    transition: transform .15s var(--ease), box-shadow .2s, background-color .2s, border-color .2s;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 6px 16px rgba(26, 109, 255, .26); }
+  .btn-primary:hover { background: var(--blue-600); }
+  .btn-ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+  .btn-ghost:hover { border-color: #cfd6e3; }
+
+  /* ---------- 安装步骤 ---------- */
+  .steps { position: relative; }
+  .step { display: grid; grid-template-columns: 48px 1fr; gap: 20px; position: relative; padding-bottom: 44px; }
+  .step:last-child { padding-bottom: 0; }
+  .step::before {
+    content: ""; position: absolute; left: 23px; top: 48px; bottom: 0; width: 2px;
+    background: linear-gradient(var(--blue-100), var(--line));
+  }
+  .step:last-child::before { display: none; }
+  .num {
+    width: 48px; height: 48px; border-radius: 15px;
+    background: #fff; border: 1px solid var(--blue-100); color: var(--blue);
+    display: grid; place-items: center; font-size: 19px; font-weight: 700;
+    box-shadow: 0 4px 14px rgba(26, 109, 255, .10);
+  }
+  .step-body { min-width: 0; }
+  .step-body h3 { font-size: 19px; margin-top: 10px; }
+  .step-body > p { color: var(--ink-2); margin-top: 6px; font-size: 15.5px; }
+  .step-body > p b { color: var(--ink); }
+  .step-content { margin-top: 16px; }
+
+  .dl { padding: 22px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  .dl-file { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 240px; }
+  .file-ic { width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg, #3b86ff, #1a5cff); display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 15px; flex: none; }
+  .dl-file b { display: block; font-size: 16px; }
+  .dl-file span { font-size: 13px; color: var(--muted); }
+  .dl-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .url {
+    width: 100%; margin-top: 2px; padding: 10px 14px; border-radius: 10px;
+    background: var(--bg); border: 1px solid var(--line);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; color: var(--ink-2);
+    word-break: break-all;
+  }
+  .dl-note { width: 100%; margin-top: -4px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* ---------- 新旧 CU 提醒与对比（保留原有设计） ---------- */
+  .callout {
+    display: flex; gap: 14px; padding: 18px 20px; border-radius: 14px;
+    background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn-ink);
+  }
+  .callout .ic { flex: none; margin-top: 2px; }
+  .callout b { color: #6b3f00; }
+  .callout p { font-size: 15px; line-height: 1.7; }
+
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .cu-card { padding: 20px; position: relative; }
+  .cu-card .ver { display: flex; align-items: center; gap: 12px; }
+  .cu-card .logo { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 13px; color: #fff; }
+  .cu-card h4 { margin: 0; font-size: 16px; }
+  .cu-card small { color: var(--muted); font-size: 13px; }
+  .cu-card .path {
+    margin-top: 14px; display: flex; align-items: center; gap: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px;
+    background: var(--bg); border-radius: 8px; padding: 8px 12px; color: var(--ink-2);
+  }
+  .cu-card ul { margin: 12px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink-2); }
+  .cu-card li { display: flex; gap: 8px; align-items: baseline; padding: 2px 0; }
+  .cu-card li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .35; flex: none; transform: translateY(-2px); }
+  .cu-card.old { opacity: .9; }
+  .cu-card.old .logo { background: #9aa3b5; }
+  .cu-card.new { border-color: rgba(26, 109, 255, .45); box-shadow: 0 0 0 4px rgba(26, 109, 255, .08), var(--shadow); }
+  .cu-card.new .logo { background: var(--blue); }
+  .pill { position: absolute; top: 16px; right: 16px; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 99px; }
+  .pill.gray { background: #eef0f4; color: var(--muted); }
+  .pill.blue { background: var(--blue-50); color: var(--blue); }
+
+  /* ---------- 界面示意图（保留原有设计） ---------- */
+  .mock-wrap { container-type: inline-size; }
+  .mock-cap { margin-top: 12px; font-size: 13px; color: var(--muted); text-align: center; }
+  .win {
+    font-size: clamp(4.5px, 1.55cqw, 13px);
+    max-width: 100%;
+    border-radius: 1em; overflow: hidden; background: #fff;
+    border: 1px solid #d9dfea;
+    box-shadow: 0 2px 4px rgba(20, 35, 70, .04), 0 24px 48px -12px rgba(20, 35, 70, .18);
+    user-select: none;
+  }
+  .win-bar { height: 2.8em; display: flex; align-items: center; padding: 0 1em; gap: .6em; font-size: 1em; }
+  .win-bar.dark { background: #0d0f14; color: #fff; }
+  .win-bar.light { background: #f1f3f7; color: var(--ink); border-bottom: 1px solid #e4e8ef; }
+  .win-ctrl { margin-left: auto; display: flex; gap: 2.2em; opacity: .75; }
+  .win-ctrl span { width: .9em; height: .9em; display: block; position: relative; }
+  .win-ctrl .min::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: currentColor; }
+  .win-ctrl .max { border: 1px solid currentColor; }
+  .win-ctrl .cls::before, .win-ctrl .cls::after { content: ""; position: absolute; left: 50%; top: -15%; height: 130%; width: 1px; background: currentColor; }
+  .win-ctrl .cls::before { transform: rotate(45deg); }
+  .win-ctrl .cls::after { transform: rotate(-45deg); }
+  .mini-logo { width: 1.5em; height: 1.5em; border-radius: .3em; background: var(--blue); color: #fff; font-size: .75em; font-weight: 800; display: grid; place-items: center; }
+
+  .sk { background: #e7eaf0; border-radius: .4em; display: block; }
+  .sk.dk { background: #dde2ea; }
+
+  /* 图1：CU 主界面 */
+  .cu { display: flex; height: 38em; background: #eef1f8; }
+  .cu-side {
+    width: 5.2em; background: #0a6cff; display: flex; flex-direction: column; align-items: center;
+    padding: 1.2em 0; gap: 1.3em; color: #fff; position: relative; z-index: 2;
+  }
+  .cu-side .me { width: 3.2em; height: 3.2em; border-radius: .7em; background: #dfe5ef; display: grid; place-items: center; color: #b3bccb; }
+  .cu-side .si { width: 2.4em; height: 2.4em; display: grid; place-items: center; position: relative; opacity: .95; }
+  .cu-side .si svg { width: 100%; height: 100%; }
+  .cu-side .badge { position: absolute; top: -.3em; right: -.6em; background: #ff5a5a; color: #fff; font-size: .75em; min-width: 1.6em; height: 1.6em; border-radius: 1em; display: grid; place-items: center; font-weight: 600; }
+  .cu-side .target {
+    display: flex; flex-direction: column; align-items: center; gap: .25em;
+    position: relative; padding: .5em .2em; border-radius: .7em; width: 4.4em;
+    background: rgba(255, 255, 255, .16);
+  }
+  .cu-side .target .si { opacity: 1; }
+  .cu-side .target span { font-size: .78em; line-height: 1.2; text-align: center; font-weight: 600; }
+  .ring {
+    position: absolute; inset: -.35em; border-radius: 1em;
+    border: .22em solid #ffd24a; pointer-events: none;
+  }
+  .ring.pulse { border-color: rgba(255, 210, 74, .9); animation: pulse 1.8s var(--ease) infinite; }
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: .9; }
+    100% { transform: scale(1.55); opacity: 0; }
+  }
+  .tip {
+    position: absolute; left: calc(100% + 1.4em); top: 50%; transform: translateY(-50%);
+    white-space: nowrap; background: #1b2232; color: #fff;
+    font-size: 1.15em; font-weight: 600; padding: .55em .95em; border-radius: .6em;
+    box-shadow: 0 .6em 1.6em rgba(0, 0, 0, .25);
+    display: flex; align-items: center; gap: .5em;
+    animation: nudge 1.8s var(--ease) infinite;
+  }
+  .tip::before { content: ""; position: absolute; left: -.45em; top: 50%; width: .9em; height: .9em; background: inherit; transform: translateY(-50%) rotate(45deg); border-radius: .15em; }
+  .tip em { font-style: normal; color: #ffd24a; }
+  @keyframes nudge { 0%, 100% { margin-left: 0; } 50% { margin-left: .4em; } }
+
+  .cu-list { width: 19em; background: #f6f7fb; padding: 1.1em .9em; display: flex; flex-direction: column; gap: 1.1em; }
+  .cu-search { display: flex; gap: .6em; }
+  .cu-search .sk { height: 2.4em; flex: 1; border-radius: .6em; }
+  .cu-search .sk:last-child { flex: none; width: 2.4em; }
+  .row { display: flex; gap: .9em; align-items: center; padding: .2em .2em; }
+  .row .av { width: 3.6em; height: 3.6em; border-radius: .6em; flex: none; }
+  .row .lines { flex: 1; display: flex; flex-direction: column; gap: .7em; }
+  .row .lines .sk { height: .95em; }
+  .cu-main { flex: 1; display: grid; place-items: center; align-content: center; gap: 1.2em; color: #9aa3b4; }
+  .spot .dim { opacity: .55; }
+  .empty-box { width: 9em; height: 6.5em; border-radius: .8em; background: linear-gradient(#fbfcfe, #e7ebf2); position: relative; }
+  .empty-box::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: -.9em; height: .8em; border-radius: 50%; background: rgba(0, 0, 0, .05); }
+
+  /* 图2：办公智能体首页 */
+  .agent { display: flex; height: 40em; background: #fff; }
+  .ag-side { width: 17em; background: #f6f7f9; border-right: 1px solid #eceff3; padding: 1.2em 1em; display: flex; flex-direction: column; gap: .4em; }
+  .ag-brand { display: flex; align-items: center; gap: .7em; font-weight: 700; font-size: 1.2em; padding: 0 .3em .6em; }
+  .ag-brand .bot { width: 2.2em; height: 2.2em; border-radius: 50%; background: linear-gradient(135deg, #e8f0ff, #c9dbff); display: grid; place-items: center; color: var(--blue); }
+  .ag-search { height: 2.8em; border: 1px solid #e3e7ee; background: #fff; border-radius: .6em; margin-bottom: .8em; display: flex; align-items: center; padding: 0 .9em; color: #aab2c0; gap: .5em; }
+  .ag-item { display: flex; align-items: center; gap: .7em; padding: .75em .9em; border-radius: .6em; color: var(--ink-2); font-size: 1.05em; }
+  .ag-item.on { background: #e9ebef; color: var(--ink); font-weight: 600; }
+  .ag-item svg { width: 1.2em; height: 1.2em; flex: none; }
+  .ag-label { margin: 1.1em .9em .6em; font-weight: 700; color: var(--ink-2); font-size: 1em; }
+  .ag-side .sk { height: 1em; margin: .55em .9em; }
+
+  .ag-main { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; padding: 2.4em 2.4em 1.6em; }
+  .ag-orb { width: 4.6em; height: 4.6em; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #fff 0 22%, #5a95ff 23% 40%, #e6efff 41%); box-shadow: 0 .8em 2em rgba(26, 109, 255, .25); }
+  .ag-main h5 { font-size: 1.9em; margin: .7em 0 .25em; font-weight: 700; }
+  .ag-main .sub { color: var(--muted); font-size: 1.1em; }
+  .ag-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1em; width: 100%; margin-top: 2em; }
+  .ag-card { border: 1px solid #e3e8ef; border-radius: .9em; padding: 1.2em; }
+  .ag-card .ci { width: 3em; height: 3em; border-radius: .7em; display: grid; place-items: center; color: #fff; margin-bottom: .9em; }
+  .ag-card .ci svg { width: 1.5em; height: 1.5em; }
+  .ag-card b { display: block; font-size: 1.2em; }
+  .ag-card span { color: var(--muted); font-size: 1em; }
+  .ag-chips { display: flex; gap: .8em; margin-top: 1.8em; flex-wrap: wrap; justify-content: center; }
+  .ag-chips span { background: #eff1f4; color: var(--ink-2); padding: .5em 1.1em; border-radius: 99em; font-size: 1em; }
+  .ag-input { position: relative; width: 100%; margin-top: 1.4em; border: 1px solid #e3e8ef; border-radius: .9em; padding: 1em 1.2em; display: flex; flex-direction: column; gap: 3em; background: #fbfcfd; }
+  .ag-input .ph { color: #9ca5b4; font-size: 1.05em; }
+  .ag-input .foot { display: flex; align-items: center; gap: .8em; }
+  .ag-input .foot .sk { height: 2em; border-radius: .5em; }
+  .ag-input .send { width: 2.3em; height: 2.3em; border-radius: 50%; background: #8db4ff; display: grid; place-items: center; color: #fff; }
+  .ag-input .ring { inset: -.45em; border-radius: 1.2em; }
+  .tip.up { left: auto; right: 1.4em; top: .55em; bottom: auto; transform: none; animation: nudge-x 1.8s var(--ease) infinite; }
+  @keyframes nudge-x { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(.35em); } }
+
+  /* ---------- 完成横幅 & FAQ（保留原有设计） ---------- */
+  .done {
+    margin-top: 28px; padding: 28px; text-align: center;
+    background: linear-gradient(135deg, #1a6dff, #4d5bff); color: #fff; border: 0;
+  }
+  .done h3 { font-size: 22px; }
+  .done p { opacity: .88; margin-top: 6px; }
+
+  .faq-empty { padding: 40px 24px; text-align: center; }
+  .faq-empty .ic { width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 16px; background: var(--blue-50); color: var(--blue); display: grid; place-items: center; }
+  .faq-empty h3 { font-size: 18px; }
+  .faq-empty p { color: var(--muted); margin-top: 6px; font-size: 15px; }
+  .faq-list { display: flex; flex-direction: column; gap: 12px; }
+  .faq-list details { padding: 0; }
+  .faq-list summary { cursor: pointer; list-style: none; padding: 18px 22px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary::after { content: "+"; font-size: 20px; color: var(--muted); transition: transform .2s; }
+  .faq-list details[open] summary::after { transform: rotate(45deg); }
+  .faq-list .ans { padding: 0 22px 18px; color: var(--ink-2); }
+
+  footer { padding: 28px 0 48px; color: var(--muted); font-size: 13px; text-align: center; }
+
+  /* ---------- 复制提示 ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: 32px; z-index: 100;
+    transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+    background: #1b2232; color: #fff; font-size: 14px; padding: 10px 18px; border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .2);
+    transition: opacity .2s, transform .3s var(--ease);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .ring.pulse, .tip { animation: none; }
+  }
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width: 720px) {
+    .compare { grid-template-columns: 1fr; }
+    .header { padding: 36px 0 28px; }
+    section.block { padding: 36px 0; }
+    .step { grid-template-columns: 1fr; gap: 10px; padding-bottom: 36px; }
+    .step::before { display: none; }
+    .num { width: 40px; height: 40px; border-radius: 12px; font-size: 17px; }
+    .step-body h3 { margin-top: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 精简页头 -->
+<header class="header">
+  <div class="wrap">
+    <div class="title-row">
+      <span class="brand-logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4"/><circle cx="9" cy="13" r="1.2" fill="currentColor"/><circle cx="15" cy="13" r="1.2" fill="currentColor"/></svg>
+      </span>
+      <h1>办公智能体 · 安装指引</h1>
+    </div>
+    <p class="intro">
+      办公智能体是公司建设的<b>内网 AI 办公平台</b>（可简单理解为内网版 WorkBuddy），通过自然语言对话，结合大模型与工具调用，辅助完成文档处理、数据分析、知识问答及业务流程操作。建设它的首要目的是<b>保障数据安全</b>，帮助大家高效处理日常业务与工作需求。
+    </p>
+    <div class="meta-tags">
+      <span class="meta-tag">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg>
+        需连接公司内网
+      </span>
+      <span class="meta-tag">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        使用前需开通权限
+      </span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- 安装步骤 -->
+  <section class="block" id="install" style="background:#fff;border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">操作步骤</div>
+        <h2>按顺序完成这 5 步即可使用</h2>
+      </div>
+
+      <div class="steps">
+
+        <!-- 步骤 1：开通权限 -->
+        <div class="step">
+          <div class="num">1</div>
+          <div class="step-body">
+            <h3>先联系开通使用权限</h3>
+            <p>使用前需要在 CU 上找到<b>王飞扬</b>老师，直接告诉他你需要开通「办公智能体」权限即可。</p>
+          </div>
+        </div>
+
+        <!-- 步骤 2：下载 -->
+        <div class="step">
+          <div class="num">2</div>
+          <div class="step-body">
+            <h3>下载新版 CU 安装包</h3>
+            <p>点击下方按钮下载。如果浏览器没有反应，可以复制链接，粘贴到浏览器地址栏打开。</p>
+            <div class="step-content">
+              <div class="card dl">
+                <div class="dl-file">
+                  <div class="file-ic">CU</div>
+                  <div>
+                    <b>CU 桌面端 1.4.5</b>
+                    <span>Windows 版安装程序 · .exe</span>
+                  </div>
+                </div>
+                <div class="dl-actions">
+                  <a class="btn btn-primary" href="https://cu-s.chinaums.com/siptest/CU桌面端-1.4.5-setup.exe">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
+                    下载安装包
+                  </a>
+                  <button class="btn btn-ghost" data-copy="#dlUrl">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                    复制链接
+                  </button>
+                </div>
+                <div class="url" id="dlUrl">https://cu-s.chinaums.com/siptest/CU桌面端-1.4.5-setup.exe</div>
+                <p class="dl-note">注：本指引以 Windows 为例，如使用其他操作系统，可在 CU 上联系王飞扬老师获取对应安装包。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 步骤 3：安装到新文件夹 -->
+        <div class="step">
+          <div class="num">3</div>
+          <div class="step-body">
+            <h3>安装到一个新的文件夹</h3>
+            <p>双击运行安装包。选择安装位置时，<b>请选一个和你现在 CU 不同的文件夹</b>。</p>
+            <div class="step-content">
+              <div class="callout">
+                <svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4M12 17.5h.01"/></svg>
+                <p><b>注意：这是一个全新的 CU，不是给你现在的 CU 升级。</b><br>它是后续会正式上线的新版本，和你现在用的 CU 不是同一条线。两个可以同时装在电脑上，互不影响。</p>
+              </div>
+
+              <div class="compare">
+                <div class="card cu-card old">
+                  <span class="pill gray">保持不动</span>
+                  <div class="ver">
+                    <div class="logo">CU</div>
+                    <div><h4>你现在用的 CU</h4><small>原来的版本</small></div>
+                  </div>
+                  <div class="path">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+                    原来的安装位置
+                  </div>
+                  <ul>
+                    <li>不用卸载，也不用改动</li>
+                    <li>日常聊天照常使用</li>
+                  </ul>
+                </div>
+                <div class="card cu-card new">
+                  <span class="pill blue">本次安装</span>
+                  <div class="ver">
+                    <div class="logo">CU</div>
+                    <div><h4>新版 CU 1.4.5</h4><small>办公智能体在这里</small></div>
+                  </div>
+                  <div class="path">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><path d="M12 10v6M9 13h6"/></svg>
+                    一个新的文件夹
+                  </div>
+                  <ul>
+                    <li>要用办公智能体时，打开这个 CU</li>
+                    <li>不需要再用原来的 CU 进入</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 步骤 4：找图标 -->
+        <div class="step">
+          <div class="num">4</div>
+          <div class="step-body">
+            <h3>打开新版 CU，在左侧找到「办公智能体」</h3>
+            <p>新版 CU 打开后长下面这样。在左边的蓝色侧边栏里，找到写着<b>「办公智能体」</b>的图标。</p>
+            <div class="step-content mock-wrap">
+              <div class="win spot" role="img" aria-label="新版 CU 界面示意图：左侧蓝色侧边栏中的办公智能体图标">
+                <div class="win-bar dark">
+                  <span class="mini-logo">CU</span> CU
+                  <div class="win-ctrl"><span class="min"></span><span class="max"></span><span class="cls"></span></div>
+                </div>
+                <div class="cu">
+                  <div class="cu-side">
+                    <div class="me">
+                      <svg width="60%" height="60%" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="9" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>
+                    </div>
+                    <div class="si"><svg viewBox="0 0 24 24" fill="#fff"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M8 18l-2 3 5-3z"/><circle cx="8" cy="11.5" r="1.2" fill="#0a6cff"/><circle cx="12" cy="11.5" r="1.2" fill="#0a6cff"/><circle cx="16" cy="11.5" r="1.2" fill="#0a6cff"/></svg></div>
+                    <div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M15 3v5"/></svg></div>
+                    <div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span class="badge">1</span></div>
+                    <div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5l7-2v18l-7-2V5zM11 3h9v18h-9"/><path d="M7 11v2"/></svg></div>
+                    <div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="10" r="6"/><circle cx="12" cy="10" r="2.5"/><path d="M8 20h8M12 16v4"/></svg></div>
+                    <div class="si"><svg viewBox="0 0 24 24" fill="#fff"><rect x="3" y="7" width="18" height="13" rx="6"/><circle cx="9" cy="13.5" r="1.6" fill="#0a6cff"/><circle cx="15" cy="13.5" r="1.6" fill="#0a6cff"/><path d="M12 3v4" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="3" r="1.2"/></svg></div>
+                    <div class="target">
+                      <span class="ring"></span>
+                      <span class="ring pulse"></span>
+                      <div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="10" r="6"/><circle cx="12" cy="10" r="2.5"/><path d="M8 20h8M12 16v4"/></svg></div>
+                      <span>办公智能体</span>
+                      <div class="tip">👈 点击<em>「办公智能体」</em>进入</div>
+                    </div>
+                    <div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4l8-4.6z"/><circle cx="12" cy="12" r="3"/></svg></div>
+                  </div>
+                  <div class="cu-list dim">
+                    <div class="cu-search"><span class="sk dk"></span><span class="sk dk"></span></div>
+                    <div class="row"><span class="sk av"></span><div class="lines"><span class="sk" style="width:72%"></span><span class="sk" style="width:48%"></span></div></div>
+                    <div class="row"><span class="sk av"></span><div class="lines"><span class="sk" style="width:55%"></span><span class="sk" style="width:38%"></span></div></div>
+                    <div class="row"><span class="sk av"></span><div class="lines"><span class="sk" style="width:64%"></span><span class="sk" style="width:58%"></span></div></div>
+                    <div class="row"><span class="sk av"></span><div class="lines"><span class="sk" style="width:46%"></span><span class="sk" style="width:62%"></span></div></div>
+                    <div class="row"><span class="sk av"></span><div class="lines"><span class="sk" style="width:38%"></span><span class="sk" style="width:30%"></span></div></div>
+                    <div class="row"><span class="sk av"></span><div class="lines"><span class="sk" style="width:76%"></span><span class="sk" style="width:44%"></span></div></div>
+                    <div class="row"><span class="sk av"></span><div class="lines"><span class="sk" style="width:58%"></span><span class="sk" style="width:52%"></span></div></div>
+                  </div>
+                  <div class="cu-main dim">
+                    <div class="empty-box"></div>
+                    <span>选择联系人开始聊天</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mock-cap">界面示意图 · 新版 CU 主界面（已隐去聊天内容）</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 步骤 5：进入使用 -->
+        <div class="step">
+          <div class="num">5</div>
+          <div class="step-body">
+            <h3>点击进入，开始使用</h3>
+            <p>确认<b>连着内网</b>，点击「办公智能体」图标，看到下面这个页面就说明成功了。在下方输入框里直接打字提问即可。</p>
+            <div class="step-content mock-wrap">
+              <div class="win" role="img" aria-label="办公智能体首页示意图">
+                <div class="win-bar light">
+                  <span style="font-weight:600">办公智能体</span>
+                  <div class="win-ctrl"><span class="min"></span><span class="max"></span><span class="cls"></span></div>
+                </div>
+                <div class="agent">
+                  <div class="ag-side">
+                    <div class="ag-brand">
+                      <span class="bot"><svg width="60%" height="60%" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="7" width="16" height="12" rx="5"/><circle cx="9.5" cy="13" r="1.4" fill="#fff"/><circle cx="14.5" cy="13" r="1.4" fill="#fff"/><rect x="11" y="3" width="2" height="4" rx="1"/></svg></span>
+                      办公智能体
+                    </div>
+                    <div class="ag-search">
+                      <svg width="1.1em" height="1.1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+                      搜索任务…
+                    </div>
+                    <div class="ag-item on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21l3-3M7 9h10M7 13h6"/></svg>新建任务</div>
+                    <div class="ag-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>SKILL 仓库</div>
+                    <div class="ag-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>定时任务</div>
+                    <div class="ag-label">我的任务</div>
+                    <span class="sk" style="width:78%"></span>
+                    <span class="sk" style="width:64%"></span>
+                    <span class="sk" style="width:82%"></span>
+                    <span class="sk" style="width:58%"></span>
+                    <span class="sk" style="width:70%"></span>
+                    <span class="sk" style="width:40%"></span>
+                  </div>
+                  <div class="ag-main">
+                    <div class="ag-orb"></div>
+                    <h5>今天需要我帮你做点什么吗？</h5>
+                    <div class="sub">我可以帮助您完成各种办公任务，让工作更高效</div>
+                    <div class="ag-cards">
+                      <div class="ag-card"><div class="ci" style="background:#3b82f6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></div><b>智能问答</b><span>回答各类问题，提供专业建议</span></div>
+                      <div class="ag-card"><div class="ci" style="background:#22c55e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4M13 6l-2 12"/></svg></div><b>自动化操作</b><span>自动执行浏览器操作和数据处理</span></div>
+                      <div class="ag-card"><div class="ci" style="background:#a855f7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h4"/></svg></div><b>文档处理</b><span>撰写、编辑和整理各类文档</span></div>
+                    </div>
+                    <div class="ag-chips"><span>帮我打开 OA 系统</span><span>帮我分析这个数据表格</span><span>翻译这段文字成英文</span></div>
+                    <div class="ag-input">
+                      <span class="ring"></span>
+                      <div class="tip up">👈 在这里<em>打字提问</em></div>
+                      <span class="ph">输入你的问题，按回车发送</span>
+                      <div class="foot">
+                        <span class="sk" style="width:10em"></span>
+                        <span class="sk" style="width:4.5em"></span>
+                        <span class="sk" style="width:8em;margin-left:auto"></span>
+                        <span class="send"><svg width="1.1em" height="1.1em" viewBox="0 0 24 24" fill="currentColor"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mock-cap">界面示意图 · 办公智能体首页（已隐去个人任务记录）</div>
+            </div>
+
+            <div class="card done">
+              <h3>🎉 安装完成，开始体验吧</h3>
+              <p>遇到问题不要慌，先看看下面的「常见问题」。</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题 -->
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">常见问题</div>
+        <h2>遇到问题？先看这里</h2>
+      </div>
+
+      <!--
+        后续添加 FAQ：在下面的 faq-list 里复制一段 <details> 即可，
+        有内容后下方的 faq-empty 会自动隐藏。
+
+        <details class="card">
+          <summary>问题写在这里？</summary>
+          <div class="ans">回答写在这里。</div>
+        </details>
+      -->
+      <div class="faq-list" id="faqList"></div>
+
+      <div class="card faq-empty" id="faqEmpty">
+        <div class="ic">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.8 1c0 1.7-2.3 2-2.3 3.5M12 17h.01"/></svg>
+        </div>
+        <h3>常见问题持续整理中</h3>
+        <p>我们会收集大家在安装和使用中遇到的问题，陆续更新到这里。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">办公智能体 · 新手安装指引</div>
+</footer>
+
+<div class="toast" id="toast">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+  <span id="toastText">已复制</span>
+</div>
+
+<script>
+  // 复制链接
+  (function () {
+    var toast = document.getElementById('toast');
+    var toastText = document.getElementById('toastText');
+    var timer;
+    function show(msg) {
+      toastText.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+    }
+    function fallbackCopy(str) {
+      var ta = document.createElement('textarea');
+      ta.value = str; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var str = document.querySelector(btn.getAttribute('data-copy')).textContent.trim();
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(str).then(function () { show('已复制到剪贴板'); }, function () {
+            show(fallbackCopy(str) ? '已复制到剪贴板' : '复制失败，请手动选中复制');
+          });
+        } else {
+          show(fallbackCopy(str) ? '已复制到剪贴板' : '复制失败，请手动选中复制');
+        }
+      });
+    });
+  })();
+
+  // FAQ：有内容时自动隐藏空状态
+  (function () {
+    if (document.querySelectorAll('#faqList details').length) {
+      document.getElementById('faqEmpty').style.display = 'none';
+    }
+  })();
+</script>
+</body>
+</html>
